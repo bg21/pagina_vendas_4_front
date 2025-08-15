@@ -1,0 +1,25 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://criandoebooks.com/sitemap.xml
+
+# Crawl-delay para respeitar o servidor
+Crawl-delay: 1
+
+# Permitir indexação de todas as páginas
+Disallow:
+
+# Permitir acesso a recursos estáticos
+Allow: /css/
+Allow: /js/
+Allow: /images/
+Allow: /fonts/
+
+# Bloquear acesso a arquivos sensíveis
+Disallow: /admin/
+Disallow: /private/
+Disallow: /config/
+Disallow: *.log
+Disallow: *.sql
+Disallow: *.bak

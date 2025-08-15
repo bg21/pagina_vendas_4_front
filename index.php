@@ -33,6 +33,13 @@
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#31ff76" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Criando eBooks" />
+  
   <!-- Preload critical resources -->
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" as="style" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -176,6 +183,12 @@
     .ribbon .tape{position:absolute;left:-10%;right:-10%;top:8px;transform:rotate(-6deg);background:var(--green);color:#03160b;font-weight:900;letter-spacing:.5px;padding:14px 0;border-top:3px solid #0a0; border-bottom:3px solid #0a0;box-shadow:0 10px 30px rgba(49,255,118,.35)}
     .marquee{white-space:nowrap;display:inline-block;animation:roll 14s linear infinite}
     @keyframes roll{to{transform:translateX(-50%)}}
+    
+    /* Animações para o CTA */
+    @keyframes pulse{
+      0%,100%{opacity:1;transform:scale(1)}
+      50%{opacity:0.7;transform:scale(1.1)}
+    }
 
     /* comunidade */
     .community{padding:70px 0}
@@ -211,6 +224,8 @@
       .guarantee .grid{grid-template-columns:1fr;gap:24px}
       .pricing .grid{grid-template-columns:1fr;gap:24px;max-width:400px}
       .faq-grid{max-width:100%}
+      .cta .container > div:nth-child(4){grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+      .cta .container > div:nth-child(6){flex-direction:column;gap:16px}
     }
     @media (max-width:560px){
       .modgrid{grid-template-columns:1fr}
@@ -568,16 +583,63 @@
   </section>
 
   <!-- CTA FINAL -->
-  <section class="cta" id="comprar">
-    <div class="container" style="text-align:center">
-      <h2 style="font-size:clamp(28px,4.8vw,44px);margin-bottom:12px;text-shadow:0 2px 4px rgba(0,0,0,0.3)">ÚLTIMA CHANCE: Preço de Lançamento R$ 97</h2>
-      <p class="muted" style="margin-bottom:16px">Economia de R$ 100 • Acesso imediato ao PDF + bônus • Atualizações incluídas por 12 meses</p>
-      <div style="display:inline-flex;align-items:center;gap:16px;background:rgba(49,255,118,.1);border:1px solid rgba(49,255,118,.2);padding:16px 24px;border-radius:12px;margin-bottom:24px">
-        <span style="width:24px;height:24px;background:var(--green);border-radius:50%;display:inline-block"></span>
-        <strong>GARANTIA DE 7 DIAS • 100% SEGURO</strong>
+  <section class="cta" id="comprar" style="position:relative;overflow:hidden">
+    <!-- Background sutil -->
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(49,255,118,.05),rgba(49,255,118,.02));z-index:1"></div>
+    
+    <div class="container" style="text-align:center;position:relative;z-index:2">
+      <!-- Badge de urgência simples -->
+      <div style="display:inline-flex;align-items:center;gap:8px;background:var(--warning);color:#fff;padding:8px 16px;border-radius:20px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:20px">
+        OFERTA LIMITADA
       </div>
-      <a class="btn" href="#" style="font-size:20px;padding:20px 32px">QUERO GARANTIR MINHA VAGA AGORA!</a>
-      <p style="font-size:14px;color:var(--muted);margin-top:16px">Pagamento único • Sem mensalidades • Acesso vitalício ao conteúdo</p>
+      
+      <!-- Título principal simplificado -->
+      <h2 style="font-size:clamp(32px,5vw,48px);margin-bottom:16px;text-shadow:0 2px 4px rgba(0,0,0,0.3);line-height:1.1">
+        <span style="display:block;color:var(--warning);font-size:0.8em;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px">ÚLTIMA CHANCE</span>
+        <span style="display:block;color:var(--white);margin-bottom:8px">Preço de Lançamento</span>
+        <span style="display:block;font-size:1.3em;color:var(--green);font-weight:900">R$ 97</span>
+      </h2>
+      
+      <!-- Subtitle com benefícios -->
+      <p class="muted" style="font-size:18px;margin-bottom:24px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.5">
+        <span style="color:var(--green);font-weight:700">Economia de R$ 100</span> • Acesso imediato ao PDF + bônus • Atualizações incluídas por 12 meses
+      </p>
+      
+      <!-- Garantia destacada -->
+      <div style="display:inline-flex;align-items:center;gap:16px;background:rgba(49,255,118,.1);border:1px solid rgba(49,255,118,.2);padding:20px 28px;border-radius:16px;margin-bottom:32px">
+        <div style="width:40px;height:40px;background:var(--green);border-radius:50%;display:grid;place-items:center;color:#02130a;font-weight:900;font-size:18px">✓</div>
+        <div style="text-align:left">
+          <strong style="font-size:16px;color:var(--green);display:block">GARANTIA DE 7 DIAS</strong>
+          <span style="color:var(--white);font-size:14px">100% Seguro • Reembolso sem questionamentos</span>
+        </div>
+      </div>
+      
+      <!-- CTA principal simplificado -->
+      <a class="btn" href="#" style="font-size:20px;padding:20px 36px;margin-bottom:24px">
+        QUERO GARANTIR MINHA VAGA AGORA!
+      </a>
+      
+      <!-- Informações adicionais -->
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin-bottom:20px">
+        <div style="display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px">
+          <span style="width:16px;height:16px;background:var(--green);border-radius:50%"></span>
+          Pagamento único
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px">
+          <span style="width:16px;height:16px;background:var(--green);border-radius:50%"></span>
+          Sem mensalidades
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px">
+          <span style="width:16px;height:16px;background:var(--green);border-radius:50%"></span>
+          Acesso vitalício
+        </div>
+      </div>
+      
+      <!-- Contador regressivo simples -->
+      <div style="background:rgba(255,59,59,0.1);border:1px solid rgba(255,59,59,0.2);padding:16px 24px;border-radius:12px;display:inline-flex;align-items:center;gap:12px">
+        <span style="width:16px;height:16px;background:var(--warning);border-radius:50%"></span>
+        <span style="color:var(--warning);font-weight:700;font-size:14px">OFERTA EXPIRA EM: <span id="cta-timer">24:00:00</span></span>
+      </div>
     </div>
   </section>
 
@@ -616,6 +678,19 @@
   </div>
 
   <script>
+    // Registrar Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js')
+          .then(function(registration) {
+            console.log('Service Worker registrado com sucesso:', registration.scope);
+          })
+          .catch(function(error) {
+            console.log('Falha ao registrar Service Worker:', error);
+          });
+      });
+    }
+    
     // Performance: Aguardar DOM carregar
     document.addEventListener('DOMContentLoaded', function() {
       
@@ -726,6 +801,24 @@
       window.addEventListener('beforeunload', () => {
         clearInterval(timerInterval);
       });
+
+      // Atualizar contador do CTA
+      function updateCTATimer() {
+        const ctaTimer = document.getElementById('cta-timer');
+        if(ctaTimer) {
+          const t = deadline - new Date();
+          const total = Math.max(0,t);
+          const s = Math.floor(total/1000)%60;
+          const m = Math.floor(total/1000/60)%60;
+          const h = Math.floor(total/1000/60/60)%24;
+          
+          ctaTimer.textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+        }
+      }
+      
+      // Atualizar contador do CTA a cada segundo
+      setInterval(updateCTATimer, 1000);
+      updateCTATimer();
 
       // Melhorar navegação por teclado
       document.addEventListener('keydown', (e) => {
